@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMAHASISWA — Portal Manajemen Data Mahasiswa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16213E;
+    --navy-deep:#0E1629;
+    --cream:#F6F1E7;
+    --cream-soft:#EFE7D8;
+    --amber:#D98E3B;
+    --amber-soft:#F0C896;
+    --sage:#6F8F73;
+    --red:#C1453A;
+    --ink:#1A1A1A;
+    --ink-soft:#5A5648;
+    --line:#DCD2BA;
+    --radius:10px;
+    --shadow:0 8px 24px rgba(14,22,41,0.12);
+  }
+  *{box-sizing:border-box;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    min-height:100vh;
+  }
+  ::selection{background:var(--amber-soft);}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* ====================== LOGIN SCREEN ====================== */
+  #login-screen{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(217,142,59,0.18), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(111,143,115,0.18), transparent 45%),
+      var(--navy-deep);
+    padding:24px;
+  }
+  .id-card{
+    width:100%;
+    max-width:880px;
+    background:var(--cream);
+    border-radius:18px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.45);
+    display:grid;
+    grid-template-columns:1fr 1.15fr;
+    overflow:hidden;
+    min-height:480px;
+  }
+  @media (max-width:760px){
+    .id-card{grid-template-columns:1fr; min-height:auto;}
+    .id-card-left{display:none;}
+  }
+  .id-card-left{
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 26px),
+      linear-gradient(165deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:var(--cream);
+    padding:42px 38px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+  }
+  .id-card-left .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.16em;
+    color:var(--amber-soft);
+    text-transform:uppercase;
+  }
+  .id-card-left h1{
+    font-family:'Fraunces',serif;
+    font-size:38px;
+    font-weight:600;
+    line-height:1.08;
+    margin:14px 0 0 0;
+  }
+  .id-card-left p.tag{
+    font-size:14px;
+    color:#C9CFE0;
+    margin-top:14px;
+    line-height:1.6;
+    max-width:30ch;
+  }
+  .id-stripe{
+    margin-top:30px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .id-stripe .bar{height:8px;border-radius:4px;background:rgba(255,255,255,0.08);}
+  .id-stripe .bar.amber{background:var(--amber); width:64%;}
+  .id-stripe .bar.sage{background:var(--sage); width:38%;}
+  .id-card-left .meta{font-size:11px; color:#8B92AE; font-family:'JetBrains Mono',monospace;}
+
+  .id-card-right{
+    padding:46px 44px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .id-card-right .label-eyebrow{
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-family:'JetBrains Mono',monospace;
+  }
+  .id-card-right h2{
+    font-family:'Fraunces',serif;
+    font-size:28px;
+    margin:8px 0 26px 0;
+    font-weight:600;
+  }
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;
+    font-size:12.5px;
+    font-weight:600;
+    margin-bottom:6px;
+    color:var(--ink-soft);
+  }
+  .field input{
+    width:100%;
+    padding:12px 14px;
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    font-size:15px;
+    font-family:'Inter',sans-serif;
+    background:#fff;
+    color:var(--ink);
+  }
+  .field input:focus{
+    outline:3px solid var(--amber-soft);
+    outline-offset:1px;
+    border-color:var(--amber);
+  }
+  .btn{
+    border:none;
+    border-radius:8px;
+    padding:13px 20px;
+    font-size:14.5px;
+    font-weight:600;
+    font-family:'Inter',sans-serif;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:focus-visible{outline:3px solid var(--amber-soft); outline-offset:2px;}
+  .btn:active{transform:translateY(1px);}
+  .btn:disabled{opacity:0.6; cursor:not-allowed;}
+  .btn-primary{
+    background:var(--navy);
+    color:var(--cream);
+    width:100%;
+  }
+  .btn-primary:hover{box-shadow:0 6px 16px rgba(22,33,62,0.3);}
+  .login-msg{
+    margin-top:14px;
+    font-size:13px;
+    padding:10px 12px;
+    border-radius:8px;
+    display:none;
+  }
+  .login-msg.error{display:block; background:#FBE6E3; color:var(--red); border:1px solid #EFC0BA;}
+  .login-msg.info{display:block; background:#EEF2EC; color:var(--sage); border:1px solid #D4E0D5;}
+  .hint{
+    margin-top:22px;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    font-family:'JetBrains Mono',monospace;
+    background:var(--cream-soft);
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px dashed var(--line);
+  }
+
+  /* ====================== APP SHELL ====================== */
+  #app-screen{display:none; min-height:100vh;}
+  .topbar{
+    background:var(--navy);
+    color:var(--cream);
+    padding:16px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .topbar .brand{
+    font-family:'Fraunces',serif;
+    font-size:20px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .topbar .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);}
+  .topbar .who{font-size:13px; color:#C9CFE0; display:flex; align-items:center; gap:14px;}
+  .topbar button.logout{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.25);
+    color:var(--cream);
+    padding:8px 14px;
+    border-radius:7px;
+    font-size:12.5px;
+    cursor:pointer;
+  }
+  .topbar button.logout:hover{background:rgba(255,255,255,0.08);}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:28px;}
+
+  .grid-2{display:grid; grid-template-columns:1.1fr 1.6fr; gap:22px;}
+  @media (max-width:920px){.grid-2{grid-template-columns:1fr;}}
+
+  .panel{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+  }
+  .panel h3{
+    font-family:'Fraunces',serif;
+    font-size:18px;
+    margin:0 0 4px 0;
+  }
+  .panel .sub{font-size:12.5px; color:var(--ink-soft); margin-bottom:18px;}
+
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media (max-width:520px){.field-row{grid-template-columns:1fr;}}
+
+  .err-text{font-size:11.5px; color:var(--red); margin-top:4px; display:none;}
+  .field.has-error input{border-color:var(--red);}
+  .field.has-error .err-text{display:block;}
+
+  select{
+    width:100%;
+    padding:12px 14px;
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    font-size:14px;
+    font-family:'Inter',sans-serif;
+    background:#fff;
+    color:var(--ink);
+  }
+
+  .btn-amber{background:var(--amber); color:#fff;}
+  .btn-amber:hover{box-shadow:0 6px 14px rgba(217,142,59,0.35);}
+  .btn-outline{background:transparent; border:1.5px solid var(--navy); color:var(--navy);}
+  .btn-outline:hover{background:var(--navy); color:#fff;}
+  .btn-ghost{background:var(--cream-soft); color:var(--ink); border:1px solid var(--line);}
+  .btn-small{padding:7px 11px; font-size:12px; border-radius:6px;}
+  .btn-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;}
+
+  .toolbar{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-bottom:16px;
+  }
+  .toolbar input[type="text"]{
+    flex:1;
+    min-width:180px;
+    padding:10px 13px;
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    font-size:13.5px;
+  }
+  .complexity-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    background:var(--navy);
+    color:var(--amber-soft);
+    padding:3px 8px;
+    border-radius:5px;
+    white-space:nowrap;
+  }
+
+  table{width:100%; border-collapse:collapse; font-size:13px;}
+  thead th{
+    text-align:left;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--ink-soft);
+    border-bottom:2px solid var(--navy);
+    padding:9px 8px;
+  }
+  tbody td{
+    padding:11px 8px;
+    border-bottom:1px solid var(--line);
+    vertical-align:middle;
+  }
+  tbody tr:hover{background:var(--cream-soft);}
+  .badge{
+    font-size:10.5px;
+    font-weight:700;
+    padding:3px 8px;
+    border-radius:20px;
+    display:inline-block;
+  }
+  .badge.aktif{background:#E5EEE6; color:var(--sage);}
+  .badge.cuti{background:#F4E6DC; color:var(--amber);}
+  .row-actions{display:flex; gap:6px;}
+  .icon-btn{
+    border:1px solid var(--line);
+    background:#fff;
+    width:30px; height:30px;
+    border-radius:6px;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px;
+  }
+  .icon-btn:hover{background:var(--cream-soft);}
+  .icon-btn.danger:hover{background:#FBE6E3; border-color:var(--red);}
+
+  .empty-state{
+    text-align:center;
+    padding:40px 20px;
+    color:var(--ink-soft);
+    font-size:13.5px;
+  }
+  .empty-state .big{font-size:32px; display:block; margin-bottom:8px;}
+
+  .toast-wrap{
+    position:fixed;
+    bottom:22px;
+    right:22px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    z-index:50;
+  }
+  .toast{
+    background:var(--navy);
+    color:#fff;
+    padding:12px 16px;
+    border-radius:8px;
+    font-size:13px;
+    box-shadow:var(--shadow);
+    max-width:340px;
+    border-left:4px solid var(--amber);
+  }
+  .toast.error{border-left-color:var(--red);}
+  .toast.success{border-left-color:var(--sage);}
+
+  .file-actions{display:flex; gap:10px; flex-wrap:wrap;}
+  input[type="file"]{display:none;}
+
+  .footnote{
+    margin-top:26px;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    line-height:1.7;
+    border-top:1px dashed var(--line);
+    padding-top:14px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- LOGIN SCREEN -->
+<!-- ============================================================ -->
+<div id="login-screen">
+  <div class="id-card">
+    <div class="id-card-left">
+      <div>
+        <div class="eyebrow">Portal Internal · v2.0 (Full-Stack)</div>
+        <h1>SIMAHASISWA</h1>
+        <p class="tag">Sistem manajemen data mahasiswa — pencatatan, pencarian, dan pengarsipan terpusat, dengan backend Node.js.</p>
+      </div>
+      <div>
+        <div class="id-stripe">
+          <div class="bar amber"></div>
+          <div class="bar sage"></div>
+          <div class="bar"></div>
+        </div>
+        <div class="meta" style="margin-top:18px;">AKSES TERBATAS — STAF TERDAFTAR SAJA</div>
+      </div>
+    </div>
+    <div class="id-card-right">
+      <div class="label-eyebrow">Masuk ke akun</div>
+      <h2>Login Operator</h2>
+      <form id="login-form" autocomplete="off">
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" placeholder="masukkan username" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="masukkan password" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-primary" id="btn-login">Masuk</button>
+        <div id="login-msg" class="login-msg"></div>
+      </form>
+      <div class="hint">demo akun &nbsp;→&nbsp; username: <b>abyrayna</b> &nbsp;·&nbsp; password: <b>abi1234</b></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- APP SCREEN -->
+<!-- ============================================================ -->
+<div id="app-screen">
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span> SIMAHASISWA</div>
+    <div class="who">
+      <span>Masuk sebagai <b id="who-name">abyrayna</b></span>
+      <button class="logout" id="btn-logout">Keluar</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="grid-2">
+
+      <!-- ===== FORM TAMBAH / EDIT ===== -->
+      <div class="panel">
+        <h3 id="form-title">Tambah Mahasiswa</h3>
+        <div class="sub">Data divalidasi otomatis memakai regex (NIM, email Gmail, no. HP) — di klien & di server.</div>
+        <form id="mhs-form" autocomplete="off">
+          <input type="hidden" id="edit-nim-original">
+          <div class="field" id="f-nim">
+            <label for="nim">NIM</label>
+            <input type="text" id="nim" placeholder="8–12 digit angka, mis. 220103001">
+            <div class="err-text">NIM harus 8–12 digit angka.</div>
+          </div>
+          <div class="field" id="f-nama">
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" placeholder="mis. Aby Rayna">
+            <div class="err-text">Nama hanya huruf/spasi/titik, 3–50 karakter.</div>
+          </div>
+          <div class="field" id="f-email">
+            <label for="email">Email Gmail</label>
+            <input type="text" id="email" placeholder="nama.anda@gmail.com">
+            <div class="err-text">Gunakan format Gmail yang valid.</div>
+          </div>
+          <div class="field-row">
+            <div class="field" id="f-jurusan">
+              <label for="jurusan">Jurusan</label>
+              <input type="text" id="jurusan" placeholder="mis. Teknik Informatika">
+              <div class="err-text">Jurusan tidak boleh kosong.</div>
+            </div>
+            <div class="field" id="f-ipk">
+              <label for="ipk">IPK</label>
+              <input type="text" id="ipk" placeholder="0.00 – 4.00">
+              <div class="err-text">IPK harus angka 0.0–4.0.</div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field" id="f-hp">
+              <label for="hp">No. HP</label>
+              <input type="text" id="hp" placeholder="08xxxxxxxxxx">
+              <div class="err-text">Format: diawali 08, 10–13 digit.</div>
+            </div>
+            <div class="field">
+              <label for="status">Status</label>
+              <select id="status">
+                <option value="Aktif">Aktif</option>
+                <option value="Cuti">Cuti</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-amber" id="btn-submit-mhs">Simpan Data</button>
+            <button type="button" class="btn btn-ghost" id="btn-cancel-edit" style="display:none;">Batal Edit</button>
+          </div>
+        </form>
+
+        <div class="footnote">
+          <b>File I/O:</b> data disimpan permanen di server sebagai <span class="mono">data.json</span> (real file I/O di backend Node.js) — bukan lagi sekadar di memori browser. Tombol ekspor/impor tetap tersedia untuk cadangan manual.
+        </div>
+      </div>
+
+      <!-- ===== TABEL DATA ===== -->
+      <div class="panel">
+        <h3>Data Mahasiswa</h3>
+        <div class="sub">Total: <b id="total-count">0</b> mahasiswa terdaftar</div>
+
+        <div class="toolbar">
+          <input type="text" id="search-box" placeholder="Cari NIM / nama...">
+          <select id="search-mode" style="max-width:190px;">
+            <option value="linear">Linear Search (NIM)</option>
+            <option value="binary">Binary Search (NIM)</option>
+            <option value="sequential">Sequential (Nama)</option>
+          </select>
+          <span class="complexity-tag" id="search-complexity">O(n)</span>
+        </div>
+
+        <div class="toolbar">
+          <select id="sort-mode" style="max-width:260px;">
+            <option value="bubble">Bubble Sort — NIM</option>
+            <option value="selection">Selection Sort — NIM</option>
+            <option value="insertion">Insertion Sort — IPK</option>
+            <option value="merge">Merge Sort — IPK</option>
+            <option value="shell">Shell Sort — Nama</option>
+          </select>
+          <span class="complexity-tag" id="sort-complexity">O(n²)</span>
+          <button class="btn btn-outline btn-small" id="btn-apply-sort">Urutkan</button>
+          <button class="btn btn-ghost btn-small" id="btn-reset-view">Reset Tampilan</button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>NIM</th><th>Nama</th><th>Jurusan</th><th>IPK</th><th>Status</th><th>Email</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="empty-state" style="display:none;">
+          <span class="big">🗂️</span>
+          Belum ada data. Tambahkan mahasiswa lewat form di sebelah kiri.
+        </div>
+
+        <div class="footnote">
+          <div class="file-actions">
+            <button class="btn btn-ghost btn-small" id="btn-export">⬇ Ekspor JSON</button>
+            <button class="btn btn-ghost btn-small" id="btn-import-trigger">⬆ Impor JSON</button>
+            <input type="file" id="btn-import" accept="application/json">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script>
+/* =====================================================================
+   SIMAHASISWA — Frontend (berkomunikasi dengan backend lewat REST API)
+   Semua logika data (OOP, search, sort, file I/O) kini berjalan
+   di server (server.js). Skrip ini hanya menangani UI + fetch().
+===================================================================== */
+
+// ---------------------- VALIDATOR (Regex) — untuk feedback instan di klien ----------------------
+const Validator = {
+  NIM: /^\d{8,12}$/,
+  EMAIL_GMAIL: /^[a-zA-Z0-9](?:[a-zA-Z0-9._]*[a-zA-Z0-9])?@gmail\.com$/,
+  NO_HP: /^08[0-9]{8,11}$/,
+  NAMA: /^[A-Za-z\s.'-]{3,50}$/,
+  ipkValid(v){ const n = parseFloat(v); return !isNaN(n) && n >= 0 && n <= 4; }
+};
+
+// ---------------------- TOAST / NOTIFIKASI ----------------------
+function toast(msg, type=""){
+  const wrap = document.getElementById("toast-wrap");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(()=>{ el.style.opacity="0"; el.style.transition="opacity .3s"; setTimeout(()=>el.remove(),300); }, 3200);
+}
+
+// ---------------------- LOGIN ----------------------
+let loginAttempts = 0;
+
+document.getElementById("login-form").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const u = document.getElementById("login-username").value.trim();
+  const p = document.getElementById("login-password").value;
+  const msgBox = document.getElementById("login-msg");
+  const btnLogin = document.getElementById("btn-login");
+
+  if(!u || !p){
+    msgBox.className = "login-msg error";
+    msgBox.textContent = "Username/password tidak boleh kosong.";
+    return;
+  }
+
+  btnLogin.disabled = true;
+  try{
+    const res = await fetch("/api/login", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({username:u, password:p})
+    });
+    const json = await res.json();
+
+    if(!res.ok || !json.success){
+      loginAttempts++;
+      const sisa = 3 - loginAttempts;
+      if(sisa <= 0){
+        msgBox.className = "login-msg error";
+        msgBox.textContent = "Batas percobaan login terlampaui. Muat ulang halaman untuk mencoba lagi.";
+        document.getElementById("login-form").querySelectorAll("input,button").forEach(el=>el.disabled = true);
+        return;
+      }
+      msgBox.className = "login-msg error";
+      msgBox.textContent = `${json.message || "Username atau password salah."} Sisa percobaan: ${sisa}.`;
+      btnLogin.disabled = false;
+      return;
+    }
+
+    msgBox.className = "login-msg info";
+    msgBox.textContent = "Login berhasil, memuat dashboard...";
+    document.getElementById("who-name").textContent = u;
+    setTimeout(()=>{
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("app-screen").style.display = "block";
+      fetchAndRender();
+    }, 350);
+  }catch(err){
+    msgBox.className = "login-msg error";
+    msgBox.textContent = "Tidak dapat menghubungi server: " + err.message;
+    btnLogin.disabled = false;
+  }
+});
+
+document.getElementById("btn-logout").addEventListener("click", function(){
+  document.getElementById("app-screen").style.display = "none";
+  document.getElementById("login-screen").style.display = "flex";
+  document.getElementById("login-username").value = "";
+  document.getElementById("login-password").value = "";
+  document.getElementById("login-msg").className = "login-msg";
+  loginAttempts = 0;
+  document.getElementById("login-form").querySelectorAll("input,button").forEach(el=>el.disabled = false);
+  document.getElementById("btn-login").disabled = false;
+});
+
+// ---------------------- FORM TAMBAH / EDIT ----------------------
+const fieldIds = ["nim","nama","email","jurusan","ipk","hp"];
+
+function clearFieldErrors(){
+  fieldIds.forEach(id=>{
+    const wrap = document.getElementById("f-"+id);
+    if(wrap) wrap.classList.remove("has-error");
+  });
+}
+function markError(id){
+  const wrap = document.getElementById("f-"+id);
+  if(wrap) wrap.classList.add("has-error");
+}
+
+document.getElementById("mhs-form").addEventListener("submit", async function(e){
+  e.preventDefault();
+  clearFieldErrors();
+
+  const nim = document.getElementById("nim").value.trim();
+  const nama = document.getElementById("nama").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const jurusan = document.getElementById("jurusan").value.trim();
+  const ipk = document.getElementById("ipk").value.trim();
+  const hp = document.getElementById("hp").value.trim();
+  const status = document.getElementById("status").value;
+  const editingOriginalNim = document.getElementById("edit-nim-original").value;
+
+  // Validasi instan di klien (UX) — server tetap jadi validasi final/otoritatif
+  let valid = true;
+  if(!Validator.NIM.test(nim)){ markError("nim"); valid = false; }
+  if(!Validator.NAMA.test(nama)){ markError("nama"); valid = false; }
+  if(!Validator.EMAIL_GMAIL.test(email)){ markError("email"); valid = false; }
+  if(!jurusan){ markError("jurusan"); valid = false; }
+  if(!Validator.ipkValid(ipk)){ markError("ipk"); valid = false; }
+  if(!Validator.NO_HP.test(hp)){ markError("hp"); valid = false; }
+  if(!valid){ toast("Periksa kembali isian yang ditandai merah.", "error"); return; }
+
+  const payload = { nim, nama, email, jurusan, ipk, hp, status };
+
+  try{
+    let res;
+    if(editingOriginalNim){
+      res = await fetch("/api/mahasiswa/" + encodeURIComponent(editingOriginalNim), {
+        method: "PUT",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify(payload)
+      });
+    }else{
+      res = await fetch("/api/mahasiswa", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify(payload)
+      });
+    }
+    const json = await res.json();
+
+    if(!res.ok){
+      if(json.errors){
+        Object.keys(json.errors).forEach(f => { if(json.errors[f]) markError(f); });
+      }
+      toast(json.message || "Gagal menyimpan data.", "error");
+      return;
+    }
+
+    toast(editingOriginalNim ? `Data "${nama}" berhasil diperbarui.` : `Data "${nama}" berhasil ditambahkan.`, "success");
+    resetForm();
+    fetchAndRender();
+  }catch(err){
+    toast("Tidak dapat menghubungi server: " + err.message, "error");
+  }
+});
+
+function resetForm(){
+  document.getElementById("mhs-form").reset();
+  document.getElementById("edit-nim-original").value = "";
+  document.getElementById("form-title").textContent = "Tambah Mahasiswa";
+  document.getElementById("btn-submit-mhs").textContent = "Simpan Data";
+  document.getElementById("btn-cancel-edit").style.display = "none";
+  document.getElementById("nim").disabled = false;
+  clearFieldErrors();
+}
+document.getElementById("btn-cancel-edit").addEventListener("click", resetForm);
+
+async function startEdit(nim){
+  try{
+    const res = await fetch("/api/mahasiswa/" + encodeURIComponent(nim));
+    if(!res.ok){ toast("Data tidak ditemukan di server.", "error"); return; }
+    const { data: m } = await res.json();
+    document.getElementById("nim").value = m.nim;
+    document.getElementById("nim").disabled = true;
+    document.getElementById("nama").value = m.nama;
+    document.getElementById("email").value = m.email;
+    document.getElementById("jurusan").value = m.jurusan;
+    document.getElementById("ipk").value = m.ipk;
+    document.getElementById("hp").value = m.hp;
+    document.getElementById("status").value = m.status;
+    document.getElementById("edit-nim-original").value = m.nim;
+    document.getElementById("form-title").textContent = "Edit Mahasiswa";
+    document.getElementById("btn-submit-mhs").textContent = "Update Data";
+    document.getElementById("btn-cancel-edit").style.display = "inline-block";
+    window.scrollTo({top:0, behavior:"smooth"});
+  }catch(err){
+    toast("Tidak dapat menghubungi server: " + err.message, "error");
+  }
+}
+
+async function hapusMahasiswa(nim){
+  try{
+    const res = await fetch("/api/mahasiswa/" + encodeURIComponent(nim), { method:"DELETE" });
+    const json = await res.json();
+    if(!res.ok){ toast(json.message || "Gagal menghapus data.", "error"); return; }
+    toast(`Data "${json.data.nama}" dihapus.`, "success");
+    fetchAndRender();
+  }catch(err){
+    toast("Tidak dapat menghubungi server: " + err.message, "error");
+  }
+}
+
+// ---------------------- FETCH + RENDER TABEL ----------------------
+async function fetchAndRender(opts = {}){
+  const params = new URLSearchParams();
+  if(opts.search){ params.set("search", opts.search); params.set("mode", opts.mode || "linear"); }
+  if(opts.sort){ params.set("sort", opts.sort); }
+  try{
+    const res = await fetch("/api/mahasiswa" + (params.toString() ? "?"+params.toString() : ""));
+    const json = await res.json();
+    renderTable(json.data || [], json.total || 0);
+  }catch(err){
+    toast("Gagal memuat data dari server: " + err.message, "error");
+  }
+}
+
+function renderTable(list, total){
+  const tbody = document.getElementById("table-body");
+  tbody.innerHTML = "";
+  document.getElementById("total-count").textContent = total;
+  document.getElementById("empty-state").style.display = list.length ? "none" : "block";
+
+  list.forEach(m=>{
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="mono">${m.nim}</td>
+      <td>${m.nama}</td>
+      <td>${m.jurusan}</td>
+      <td class="mono">${Number(m.ipk).toFixed(2)}</td>
+      <td><span class="badge ${m.status === 'Aktif' ? 'aktif':'cuti'}">${m.status}</span></td>
+      <td class="mono" style="font-size:12px;">${m.email}</td>
+      <td>
+        <div class="row-actions">
+          <button class="icon-btn" title="Edit" data-act="edit" data-nim="${m.nim}">✎</button>
+          <button class="icon-btn" title="Ping email" data-act="ping" data-nim="${m.nim}">📡</button>
+          <button class="icon-btn danger" title="Hapus" data-act="del" data-nim="${m.nim}">🗑</button>
+        </div>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+document.getElementById("table-body").addEventListener("click", function(e){
+  const btn = e.target.closest("button");
+  if(!btn) return;
+  const nim = btn.dataset.nim;
+  if(btn.dataset.act === "edit") startEdit(nim);
+  if(btn.dataset.act === "del") hapusMahasiswa(nim);
+  if(btn.dataset.act === "ping") pingEmail(nim);
+});
+
+// ---------------------- SEARCH ----------------------
+const complexityMap = { linear:"O(n)", binary:"O(log n)", sequential:"O(n)" };
+document.getElementById("search-mode").addEventListener("change", function(){
+  document.getElementById("search-complexity").textContent = complexityMap[this.value];
+  const q = document.getElementById("search-box").value.trim();
+  if(q) fetchAndRender({ search:q, mode:this.value });
+});
+
+document.getElementById("search-box").addEventListener("input", function(){
+  const q = this.value.trim();
+  const mode = document.getElementById("search-mode").value;
+  if(!q){ fetchAndRender(); return; }
+  fetchAndRender({ search:q, mode });
+});
+
+// ---------------------- SORT ----------------------
+const sortComplexityMap = {
+  bubble:"O(n²)", selection:"O(n²)", insertion:"O(n²)", merge:"O(n log n)", shell:"O(n log²n)"
+};
+document.getElementById("sort-mode").addEventListener("change", function(){
+  document.getElementById("sort-complexity").textContent = sortComplexityMap[this.value];
+});
+
+document.getElementById("btn-apply-sort").addEventListener("click", async function(){
+  const mode = document.getElementById("sort-mode").value;
+  await fetchAndRender({ sort:mode });
+  toast(`Data diurutkan (${mode} sort).`, "success");
+});
+
+document.getElementById("btn-reset-view").addEventListener("click", function(){
+  document.getElementById("search-box").value = "";
+  fetchAndRender();
+});
+
+// ---------------------- PING EMAIL (cek konektivitas, sisi klien) ----------------------
+async function pingEmail(nim){
+  try{
+    const res = await fetch("/api/mahasiswa/" + encodeURIComponent(nim));
+    if(!res.ok) return;
+    const { data: m } = await res.json();
+    toast(`Mengecek konektivitas untuk ${m.email}...`);
+    const mulai = performance.now();
+    try{
+      // Browser tidak bisa membuka koneksi SMTP langsung (dibatasi keamanan/CORS),
+      // jadi dilakukan general connectivity check ke endpoint publik.
+      await fetch("https://www.gstatic.com/generate_204", { mode:"no-cors", cache:"no-store" });
+      const durasi = (performance.now() - mulai).toFixed(0);
+      toast(`Ping berhasil — koneksi internet aktif (${durasi} ms). Verifikasi server Gmail spesifik memerlukan akses backend khusus email.`, "success");
+    }catch(err){
+      toast(`Ping gagal — tidak ada koneksi internet terdeteksi.`, "error");
+    }
+  }catch(err){
+    toast("Tidak dapat menghubungi server: " + err.message, "error");
+  }
+}
+
+// ---------------------- FILE I/O (export & import via backend) ----------------------
+document.getElementById("btn-export").addEventListener("click", function(){
+  // Memicu unduhan langsung dari server (real file I/O di backend)
+  window.location.href = "/api/mahasiswa/export";
+});
+
+document.getElementById("btn-import-trigger").addEventListener("click", ()=>{
+  document.getElementById("btn-import").click();
+});
+
+document.getElementById("btn-import").addEventListener("change", function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = async function(evt){
+    try{
+      const arr = JSON.parse(evt.target.result);
+      const res = await fetch("/api/mahasiswa/import", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify(arr)
+      });
+      const json = await res.json();
+      if(!res.ok){ toast(json.message || "Impor gagal.", "error"); return; }
+      fetchAndRender();
+      toast(`Impor selesai: ${json.sukses} berhasil, ${json.gagal} dilewati.`, json.sukses ? "success" : "error");
+    }catch(err){
+      toast("File JSON tidak valid: " + err.message, "error");
+    }
+    e.target.value = "";
+  };
+  reader.onerror = function(){ toast("Gagal membaca file.", "error"); };
+  reader.readAsText(file);
+});
+</script>
+</body>
+</html>
